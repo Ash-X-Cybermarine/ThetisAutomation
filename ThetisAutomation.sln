@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ThetisAutomation", "ThetisAutomation\ThetisAutomation.csproj", "{CF004F0A-07D1-451A-BB06-B991E7E5DDFC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CF004F0A-07D1-451A-BB06-B991E7E5DDFC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF004F0A-07D1-451A-BB06-B991E7E5DDFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF004F0A-07D1-451A-BB06-B991E7E5DDFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF004F0A-07D1-451A-BB06-B991E7E5DDFC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F4868AB1-3615-407B-8BFD-7932A7C7E671}
+	EndGlobalSection
+EndGlobal
