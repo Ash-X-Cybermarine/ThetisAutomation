@@ -1,8 +1,108 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IndexModel
+
+@{
+    ViewData["Title"] = "Generate THETIS XML";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h2>Generate THETIS XML</h2>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div style="color:red; margin-bottom:15px;">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}
+
+<form asp-controller="Index" asp-action="Generate" method="post" enctype="multipart/form-data">
+    <div style="margin-bottom:12px;">
+        <label asp-for="ExcelFile"></label><br />
+        <input asp-for="ExcelFile" type="file" accept=".xlsx,.xlsm" />
+        <span asp-validation-for="ExcelFile" style="color:red;"></span>
+    </div>
+
+    <div style="margin-bottom:12px;">
+        <label asp-for="ShipImo">Ship IMO</label><br />
+        <input asp-for="ShipImo" class="form-control" />
+        <span asp-validation-for="ShipImo" style="color:red;"></span>
+    </div>
+
+    <div style="margin-bottom:12px;">
+        <label asp-for="ShipType">Ship Type</label><br />
+        <select asp-for="ShipType" id="shipType" class="form-control">
+            <option value="">-- Select Ship Type --</option>
+            <option value="BULK CARRIER">BULK CARRIER</option>
+            <option value="RO-PAX">RO-PAX</option>
+        </select>
+        <span asp-validation-for="ShipType" style="color:red;"></span>
+    </div>
+
+    <div id="normalVesselFields" style="margin-bottom:12px;">
+        <label asp-for="CargoFieldCode">Cargo Field Code</label><br />
+        <input asp-for="CargoFieldCode" class="form-control" />
+        <span asp-validation-for="CargoFieldCode" style="color:red;"></span>
+    </div>
+
+    <div id="roPaxFields" style="display:none; margin-bottom:12px;">
+        <div style="margin-bottom:12px;">
+            <label asp-for="PassengerCargoFieldCode">Passenger Cargo Field Code</label><br />
+            <input asp-for="PassengerCargoFieldCode" class="form-control" />
+            <span asp-validation-for="PassengerCargoFieldCode" style="color:red;"></span>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label asp-for="CargoMassFieldCode">Cargo Mass Field Code</label><br />
+            <input asp-for="CargoMassFieldCode" class="form-control" />
+            <span asp-validation-for="CargoMassFieldCode" style="color:red;"></span>
+        </div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+        <label asp-for="SheetName">Sheet Name</label><br />
+        <input asp-for="SheetName" class="form-control" value="Sheet1" />
+        <span asp-validation-for="SheetName" style="color:red;"></span>
+    </div>
+
+    <div style="margin-bottom:12px;">
+        <label asp-for="OutputBaseName">Output Base Name</label><br />
+        <input asp-for="OutputBaseName" class="form-control" value="Voyage_Emissions" />
+        <span asp-validation-for="OutputBaseName" style="color:red;"></span>
+    </div>
+
+    <fieldset style="margin-bottom:15px; padding:10px; border:1px solid #ccc;">
+        <legend>Fuel Codes</legend>
+
+        <div style="margin-bottom:12px;">
+            <label asp-for="HfoThetisCode">HFO THETIS Code</label><br />
+            <input asp-for="HfoThetisCode" class="form-control" value="HFO" />
+            <span asp-validation-for="HfoThetisCode" style="color:red;"></span>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label asp-for="MgoThetisCode">MGO THETIS Code</label><br />
+            <input asp-for="MgoThetisCode" class="form-control" value="MDO" />
+            <span asp-validation-for="MgoThetisCode" style="color:red;"></span>
+        </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary">Generate XML</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function toggleShipTypeFields() {
+            var shipType = document.getElementById("shipType").value;
+            var isRoPax = shipType.replace(/[\s-]/g, '').toUpperCase() === "ROPAX";
+
+            document.getElementById("roPaxFields").style.display = isRoPax ? "block" : "none";
+            document.getElementById("normalVesselFields").style.display = isRoPax ? "none" : "block";
+        }
+
+        document.getElementById("shipType").addEventListener("change", toggleShipTypeFields);
+        window.addEventListener("load", toggleShipTypeFields);
+    </script>
+}

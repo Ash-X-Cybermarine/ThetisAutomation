@@ -1,7 +1,10 @@
+using ThetisAutomation.Service;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<XmlGenerationService>();
 
 var app = builder.Build();
 

@@ -1,0 +1,25 @@
+﻿@model PythonXmlResult
+
+<h2>Generation Completed</h2>
+
+<p>@Model.Message</p>
+
+@if (!string.IsNullOrWhiteSpace(Model.ProcessedExcel))
+{
+    <p>
+        <a asp-controller="Index" asp-action="DownloadExcel" asp-route-path="@Model.ProcessedExcel">Download Updated Excel</a>
+    </p>
+}
+
+@if (Model.Files != null && Model.Files.Any())
+{
+    <h3>XML Files</h3>
+    <ul>
+        @foreach (var file in Model.Files)
+        {
+            <li>
+                <a asp-controller="Index" asp-action="DownloadXml" asp-route-path="@file">@System.IO.Path.GetFileName(file)</a>
+            </li>
+        }
+    </ul>
+}
